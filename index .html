@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduQuiz — BCA & MCA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header class="site-header">
+        <div class="logo">Edu<span>Quiz</span> <em>BCA·MCA</em></div>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+          <div class="header-badge">Academic Edition</div>
+        </div>
+      </header>
+
+      <!-- ══ WELCOME SCREEN ══ -->
+      <div id="screen-welcome" class="screen active">
+        <div class="welcome-hero">
+          <h1>
+            Master Your <span class="grad-bca">BCA</span> &amp;
+            <span class="grad-mca">MCA</span><br />Subjects
+          </h1>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>1200+</strong>
+              <span>Questions</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>12</strong>
+              <span>Subjects</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>98%</strong>
+              <span>Student Satisfaction</span>
+            </div>
+          </div>
+
+          <p>
+            Test your knowledge across core subjects — from Data Structures to
+            Cloud Computing. Pick your program and start quizzing.
+          </p>
+        </div>
+
+        <p class="section-label">Choose your program</p>
+        <div class="program-grid">
+          <div
+            class="program-card bca"
+            id="card-bca"
+            onclick="selectProgram('bca')"
+          >
+            <div class="prog-tag">BCA</div>
+            <div class="prog-name">Bachelor of Computer Applications</div>
+            <div class="subject-chips">
+              <span class="chip">C Programming</span>
+              <span class="chip">Data Structures</span>
+              <span class="chip">DBMS</span>
+              <span class="chip">Networking</span>
+              <span class="chip">Web Tech</span>
+              <span class="chip">OS</span>
+            </div>
+          </div>
+          <div
+            class="program-card mca"
+            id="card-mca"
+            onclick="selectProgram('mca')"
+          >
+            <div class="prog-tag">MCA</div>
+            <div class="prog-name">Master of Computer Applications</div>
+            <div class="subject-chips">
+              <span class="chip">Algorithms</span>
+              <span class="chip">OOPS</span>
+              <span class="chip">Cloud Computing</span>
+              <span class="chip">Software Eng.</span>
+              <span class="chip">AI/ML</span>
+              <span class="chip">Cyber Security</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="subject-section" class="hidden">
+          <p class="section-label">Select a subject</p>
+          <div class="subject-grid" id="subject-grid"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="config-row">
+          <div class="config-field">
+            <label>Number of Questions</label>
+            <select id="num-questions">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+          </div>
+           <div class="config-field">
+ 
+            <label>Time per Question</label>
+            <select id="time-per-q">
+              <option value="0">No Timer</option>
+              <option value="20">20 sec</option>
+              <option value="30" selected>30 sec</option>
+              <option value="45">45 sec</option>
+              <option value="60">60 sec</option>
+            </select>
+           
+</div>
+          </div>
+        </div>
+
+        <div class="start-row">
+          <button
+            class="btn-primary bca"
+            id="start-btn"
+            disabled
+            onclick="startQuiz()"
+          >
+            Start Quiz →
+          </button>
+          <p style="font-size: 0.8rem; color: var(--c-muted)" id="start-hint">
+            Select a program and subject first
+          </p>
+        </div>
+      </div>
+
+      <!-- ══ QUIZ SCREEN ══ -->
+      <div id="screen-quiz" class="screen">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="subj-pill bca" id="quiz-subj-pill">Subject</span>
+            <span class="q-counter"
+              ><strong id="q-current">1</strong> /
+              <span id="q-total">10</span></span
+            >
+          </div>
+          <div class="timer-badge" id="timer-badge" style="display: none">
+            ⏱ <span id="timer-val">30</span>s
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill bca"
+            id="progress-fill"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-number" id="q-number-label">Question 1</div>
+          <div class="q-text" id="q-text">Loading question...</div>
+        </div>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div class="explanation-box" id="explanation-box">
+          <div class="exp-label" id="exp-label">Explanation</div>
+          <div id="exp-text"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-ghost" onclick="skipQuestion()">Skip →</button>
+          <button
+            class="btn-primary bca"
+            id="next-btn"
+            onclick="nextQuestion()"
+            disabled
+          >
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ RESULT SCREEN ══ -->
+      <div id="screen-result" class="screen">
+        <div class="result-hero">
+          <div class="score-ring">
+            <svg width="140" height="140" viewBox="0 0 140 140">
+              <circle class="ring-bg" cx="70" cy="70" r="60" />
+              <circle
+                class="ring-fill"
+                id="ring-fill"
+                cx="70"
+                cy="70"
+                r="60"
+                stroke-dasharray="376.99"
+                stroke-dashoffset="376.99"
+              />
+            </svg>
+            <div class="score-label">
+              <div class="score-num" id="score-num">0</div>
+              <div class="score-denom" id="score-denom">/ 10</div>
+            </div>
+          </div>
+          <div class="result-grade" id="result-grade">—</div>
+          <div class="result-msg" id="result-msg">—</div>
+          excellent understanding of core concepts.
+            </p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div
+                class="stat-val"
+                id="stat-correct"
+                style="color: var(--c-correct)"
+              >
+                0
+              </div>
+
+              <div class="stat-lbl">Correct</div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-val"
+                id="stat-wrong"
+                style="color: var(--c-wrong)"
+              >
+                0
+              </div>
+              <div class="stat-lbl">Wrong</div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-val"
+                id="stat-skipped"
+                style="color: var(--c-warn)"
+              >
+                0
+              </div>
+              <div class="stat-lbl">Skipped</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stat-pct">0%</div>
+              <div class="stat-lbl">Score %</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stat-time">–</div>
+              <div class="stat-lbl">Avg Time</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="stat-streak">0</div>
+              <div class="stat-lbl">Best Streak</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <div class="review-title">Question Review</div>
+          <div id="review-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-primary bca" id="retry-btn" onclick="retryQuiz()">
+            Retry Same Subject
+          </button>
+          <button class="btn-ghost" onclick="backToHome()">
+            ← Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <canvas id="confetti-canvas"></canvas>
+  </body>
+</html>
